@@ -20,7 +20,25 @@ AFTER UPDATE ON contas
 FOR EACH ROW
 BEGIN
 
-  -- escreva aqui
+   IF OLD.saldo <> NEW.saldo THEN
+
+        INSERT INTO auditoria (
+            id_conta,
+            saldo_antigo,
+            saldo_novo,
+            usuario,
+            data_hora
+        )
+        VALUES (
+            NEW.id_conta,
+            OLD.saldo,
+            NEW.saldo,
+            CURRENT_USER(),
+            NOW()
+        );
+
+    END IF;
+
 
 END $$
 DELIMITER ;
@@ -39,9 +57,14 @@ DELIMITER ;
 --
 -- Pergunta: ninguém chamou o trigger no CALL sacar. Como a linha
 -- apareceu na auditoria?
--- Resposta: ______________________________________________________
+-- Resposta: ____A linha apareceu porque a procedure `sacar` executou um comando UPDATE na tabela `contas`, alterando o saldo. Assim, o trigger `trg_contas_au` foi acionado automaticamente após a atualização e registrou a mudança na tabela `auditoria`, sem precisar ser chamado diretamente.__________________________________________________
 
 -- ------------------------- RESULTADO OBTIDO --------------------------
 -- Cole aqui (como comentário) o que o MySQL mostrou nos testes,
 -- ou salve um print em evidencias/Q5.png
---
+--Database changed
+--Query OK, 0 rows affected
+--Query OK, 0 rows affected
+---trg_contas_au
+--id_conta	saldo_antigo	saldo_novo
+--2	500,00	450,00

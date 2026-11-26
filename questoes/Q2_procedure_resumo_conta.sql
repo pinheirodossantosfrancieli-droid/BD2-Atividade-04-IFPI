@@ -47,4 +47,58 @@ DELIMITER ;
 -- ------------------------- RESULTADO OBTIDO --------------------------
 -- Cole aqui (como comentário) o que o MySQL mostrou nos testes,
 -- ou salve um print em evidencias/Q2.png
---
+--ysql> CALL resumo_conta(2, @c, @d, @q);SELECT @c, @d, @q;
+-
+--Query OK, 1 row affected (0.00 sec)
+
+--+--------+--------+------+
+--| @c     | @d     | @q   |
+--+--------+--------+------+
+--| 600.00 | 250.00 |    3 |
++--------+--------+------+
+--1 row in set (0.00 sec)
+
+--mysql> CALL resumo_conta(1, @c, @d, @q);SELECT @c, @d, @q;
+--Query OK, 1 row affected (0.00 sec)
+
++---------+------+------+
+--| @c      | @d   | @q   |
++---------+------+------+
+--| 1000.00 | 0.00 |    1 |
++---------+------+------+
+--1 row in set (0.00 sec)
+
+--mysql> CALL resumo_conta(4, @c, @d, @q);SELECT @c, @d, @q;
+--Query OK, 1 row affected (0.00 sec)
+
++------+------+------+
+--| @c   | @d   | @q   |
++------+------+------+
+| 0.00 | 0.00 |    0 |
++------+------+------+
+--1 row in set (0.00 sec)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
